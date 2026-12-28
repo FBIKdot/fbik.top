@@ -18,9 +18,9 @@ hero:
 - 位置：中国广东
 - 语言：中文（母语）& 英语
 
-使用最多的技术:
+使用最多的编程语言:
 
-![JavaScript,TypeScript,Nodejs,C#,go](https://skillicons.dev/icons?i=js,ts,nodejs,cs,go)
+![JavaScript,TypeScript,C#,go](https://skillicons.dev/icons?i=js,ts,cs,go)
 
 ### 链接
 
