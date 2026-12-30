@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import blogLoader from "../../.vitepress/blog.data";
+import { createContentLoader } from "vitepress";
 
 // 轻量提取 frontmatter 中的 tag/tags（单值、内联数组、列表三种形式）
 function extractTags(src: string): string[] {
@@ -33,10 +33,11 @@ function extractTags(src: string): string[] {
 }
 
 export default {
-  watch: blogLoader.watch,
+  watch: createContentLoader("blog/**/*.md").watch,
   paths(watchedFiles: string[]) {
     const tags = new Set<string>();
     for (const file of watchedFiles) {
+      if (file.includes("/blog/drafts/")) continue;
       for (const tag of extractTags(readFileSync(file, "utf-8"))) {
         tags.add(tag);
       }

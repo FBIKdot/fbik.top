@@ -5,7 +5,9 @@ import { computed } from "vue";
 import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
 
-const { frontmatter, site } = useData();
+const { frontmatter, site, localeIndex } = useData();
+
+const home = computed(() => localeIndex.value === "en" ? "/en/" : "/");
 
 function formatDate(date: unknown): string {
   return date ? String(date).slice(0, 10) : "";
@@ -49,21 +51,21 @@ interface Author {
 const authors = computed<Author[]>(() => {
   const author = frontmatter.value.author;
   if (typeof author === "string") {
-    return [{ name: author, link: "/" }];
+    return [{ name: author, link: home.value }];
   }
   if (Array.isArray(author)) {
     const list = author
       .map((item): Author | null => {
-        if (typeof item === "string") return { name: item, link: "/" };
+        if (typeof item === "string") return { name: item, link: home.value };
         if (item && typeof item === "object") {
-          return { name: item.name ?? "", link: item.link || "/" };
+          return { name: item.name ?? "", link: item.link || home.value };
         }
         return null;
       })
       .filter((a): a is Author => !!a && !!a.name);
     if (list.length) return list;
   }
-  return [{ name: site.value.title, link: "/" }];
+  return [{ name: site.value.title, link: home.value }];
 });
 </script>
 
@@ -101,12 +103,12 @@ const authors = computed<Author[]>(() => {
     </template>
     <template #doc-footer-before>
       <div v-if="tags.length" class="post-tags">
-        <span class="post-tags-label">Tags:</span>
+        <span class="post-tags-label"><I18n zh="标签：" en="Tags:" /></span>
         <a
           v-for="tag in tags"
           :key="tag"
           class="post-tag"
-          :href="`/blog/tags/${encodeURIComponent(tag)}`"
+          :href="`${home}blog/tags/${encodeURIComponent(tag)}`"
           >{{ tag }}
         </a>
       </div>

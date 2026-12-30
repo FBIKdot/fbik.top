@@ -1,29 +1,32 @@
 ---
+title: 标签
 lastUpdated: false
 ---
 
-# Tags
+# <I18n zh="标签" en="Tags" /> {#top}
 
 <script setup>
-import { data as posts } from "../.vitepress/blog.data";
+import { useData } from "vitepress";
+import { data as posts } from "/.vitepress/blog.data";
 
-// 标签及文章数，按文章数降序、名称升序排列
-const tags = (() => {
-  const count = new Map();
-  for (const post of posts) {
-    for (const tag of post.tags) {
-      count.set(tag, (count.get(tag) ?? 0) + 1);
-    }
+const { localeIndex } = useData();
+const counts = new Map();
+for (const post of posts) {
+  for (const tag of post.tags) {
+    const count = counts.get(tag) ?? { total: 0, english: 0 };
+    count.total++;
+    if (post.englishTitle) count.english++;
+    counts.set(tag, count);
   }
-  return [...count.entries()].sort(
-    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
-  );
-})();
+}
+const tags = [...counts].sort(
+  (a, b) => b[1].total - a[1].total || a[0].localeCompare(b[0])
+);
 </script>
 
 <ul>
-  <li v-for="[tag, n] in tags" :key="tag">
-    <a :href="`/blog/tags/${encodeURIComponent(tag)}`">{{ tag }}</a>
-    ({{ n }})
+  <li v-for="[tag, count] in tags" :key="tag">
+    <a :href="`tags/${encodeURIComponent(tag)}`">{{ tag }}</a>
+    ({{ count.total }}<template v-if="localeIndex === 'en'">, {{ count.english }} in English</template>)
   </li>
 </ul>

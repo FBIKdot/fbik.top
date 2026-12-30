@@ -5,6 +5,7 @@ interface Post {
   title: string;
   url: string;
   tags: string[];
+  englishTitle?: string;
 }
 
 function formatDate(date: unknown): string {
@@ -24,15 +25,21 @@ function toTags(value: unknown): string[] {
   return [];
 }
 
-export default createContentLoader("blog/**/*.md", {
+export default createContentLoader(["blog/**/*.md", "en/blog/**/*.md"], {
   transform(raw): Post[] {
+    const translations = new Map(
+      raw
+        .filter((page) => page.url.startsWith("/en/blog/"))
+        .map((page) => [page.url.slice(3), page.frontmatter.title]),
+    );
     return raw
-      .filter((page) => page.url !== "/blog/")
+      .filter((page) => page.url.startsWith("/blog/") && !page.url.startsWith("/blog/drafts/"))
       .map((page) => {
         const { date, title, tag, tags } = page.frontmatter;
         return {
           date: formatDate(date),
           title,
+          englishTitle: translations.get(page.url),
           url: page.url,
           tags: toTags(tag ?? tags),
         };
