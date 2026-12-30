@@ -22,7 +22,7 @@ onMounted(() => {
     inputPosition: "top",
     theme: "catppuccin_mocha",
     lang: lang.value,
-    loading: "lazy",
+    loading: "eager",
   });
   container.value?.appendChild(script);
 });
