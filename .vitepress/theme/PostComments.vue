@@ -1,9 +1,26 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useData } from "vitepress";
 
-const { lang } = useData();
+const { lang, isDark } = useData();
 const container = ref<HTMLElement>();
+
+const theme = computed(() => isDark.value ? "catppuccin_mocha" : "catppuccin_latte");
+
+function syncTheme() {
+  const iframe = container.value?.querySelector("iframe");
+  iframe?.contentWindow?.postMessage(
+    { giscus: { setConfig: { theme: theme.value } } },
+    "https://giscus.app"
+  );
+}
+
+watch(theme, syncTheme);
+
+// A theme change during loading may precede the iframe's message listener.
+function onLoad(event: Event) {
+  if (event.target instanceof HTMLIFrameElement) syncTheme();
+}
 
 onMounted(() => {
   const script = document.createElement("script");
@@ -20,7 +37,7 @@ onMounted(() => {
     reactionsEnabled: "1",
     emitMetadata: "0",
     inputPosition: "top",
-    theme: "catppuccin_mocha",
+    theme: theme.value,
     lang: lang.value,
     loading: "eager",
   });
@@ -29,7 +46,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div ref="container" class="giscus"></div>
+  <div ref="container" class="giscus" @load.capture="onLoad"></div>
 </template>
 
 <style scoped>
