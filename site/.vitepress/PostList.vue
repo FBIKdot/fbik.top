@@ -23,9 +23,9 @@ const groups = computed(() => {
 <template>
   <template v-for="group in groups" :key="group.heading">
     <h2 v-if="group.heading">{{ group.heading }}</h2>
-    <ul>
+    <ul class="post-list">
       <li v-for="post in group.items" :key="post.url">
-        {{ post.date }}
+        <time :datetime="post.date.replaceAll('.', '-')">{{ post.date }}</time>
         <a :href="group.english ? '/en' + post.url : post.url">{{
           group.english ? post.englishTitle : post.title
         }}</a>
@@ -33,3 +33,28 @@ const groups = computed(() => {
     </ul>
   </template>
 </template>
+
+<style scoped>
+.post-list {
+  padding: 0;
+  list-style: none;
+}
+
+.post-list li {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  column-gap: 1em;
+  align-items: baseline;
+}
+
+.post-list time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--vp-c-text-2);
+}
+
+.post-list a {
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+</style>
