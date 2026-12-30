@@ -5,5 +5,5 @@ lastUpdated: false
 
 # <I18n zh="友情链接" en="Friends" /> {#top}
 
-- HanaTaka2137's Blog : https://blog.xiyang6666.top
-- ChengZhiMeow's Blog : https://cheng.catnies.top
+- HanaTaka2137 : https://www.xiyang6666.top
+- ChengZhiMeow : https://cheng.catnies.top
