@@ -11,6 +11,9 @@ export default defineConfig({
   description: "Minimalism",
 
   srcExclude: ["blog/drafts/**", "en/blog/drafts/**"],
+  markdown: {
+    image: { lazyLoad: true },
+  },
   locales: {
     root: {
       label: "简体中文",
