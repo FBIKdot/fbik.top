@@ -15,7 +15,9 @@ Markdown Negotiation 复用了服务器的
 [Accept header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept)
 中描述用户的首选内容，从而像浏览器返回不同结果的内容。
 
-![Server-driven content negotiation image from mdn](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation/httpnegoserver.png)
+![服务器驱动的内容协商流程图](./assets/httpnegoserver.png)
+
+来源：[《Content negotiation》](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation#server-driven_content_negotiation)，[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)。
 
 Markdown Negotiation 就是在首选内容为 Markdown 时返回 Markdown。
 
