@@ -11,7 +11,7 @@ const groups = computed(() => {
   if (localeIndex.value !== "en") return [{ heading: "", english: false, items }];
   return [
     {
-      heading: "Available in English",
+      heading: "",
       english: true,
       items: items.filter((post) => post.englishTitle),
     },
