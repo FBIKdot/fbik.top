@@ -4,8 +4,9 @@ import { computed } from "vue";
 // @ts-check
 import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
+import PostComments from "./PostComments.vue";
 
-const { frontmatter, site, localeIndex } = useData();
+const { frontmatter, site, localeIndex, page } = useData();
 
 const home = computed(() => localeIndex.value === "en" ? "/en/" : "/");
 
@@ -112,6 +113,12 @@ const authors = computed<Author[]>(() => {
           >{{ tag }}
         </a>
       </div>
+    </template>
+    <template #doc-after>
+      <PostComments
+        v-if="frontmatter.date && /^(en\/)?blog\//.test(page.relativePath)"
+        :key="page.relativePath"
+      />
     </template>
   </DefaultTheme.Layout>
 </template>
