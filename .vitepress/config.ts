@@ -60,6 +60,13 @@ export default defineConfig({
       frontmatter.author ??= author;
       if (!frontmatter.tags && !frontmatter.tag) frontmatter.tags = tags ?? tag;
     }
+    if (frontmatter.date) {
+      frontmatter.head ??= [];
+      frontmatter.head.push([
+        "link",
+        { rel: "preconnect", href: "https://giscus.app", crossorigin: "anonymous" },
+      ]);
+    }
   },
   lastUpdated: true,
   cleanUrls: true,
